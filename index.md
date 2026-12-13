@@ -4,7 +4,7 @@ title: DuPanel — Privacy Policy
 
 # DuPanel — Политика конфиденциальности / Privacy Policy
 
-Дата вступления в силу / Effective date: 6 декабря 2026 / 6 December 2026
+Дата вступления в силу / Effective date: 13 декабря 2026 / 13 December 2026
 Разработчик / Developer: U-Said · Контакт / Contact: support@dupanel.dev
 
 ---
@@ -25,6 +25,9 @@ title: DuPanel — Privacy Policy
 ### Другие приложения (Android)
 Чтобы показать «Избранные приложения» и открыть файл в выбранной программе, DuPanel получает от Android список установленных приложений, которые можно запустить или которые умеют открывать файлы. Этот список не сохраняется и не покидает устройство; сохраняются только названия пакетов приложений, которые вы сами добавили в избранное, на панель или выбрали для открытия файлов. Разрешение на установку пакетов (REQUEST_INSTALL_PACKAGES) используется только тогда, когда вы сами открываете APK-файл, — чтобы передать его системному установщику Android.
 
+### Возрастная группа (версия из Google Play)
+Законы некоторых штатов США требуют, чтобы приложение из магазина запрашивало у магазина возрастную группу пользователя устройства. Через несколько секунд после запуска версия DuPanel из Google Play спрашивает у Google Play, действует ли такой закон для вас. Если нет, больше ничего не запрашивается, а Google Play будет спрошен снова при следующем запуске, не чаще раза в сутки. Если действует, DuPanel один раз запрашивает у Google Play вашу возрастную группу. Google Play может сначала спросить, согласны ли вы её передать. Если вы отказали, DuPanel больше не спрашивает. Ответ DuPanel сразу отбрасывает. В файле, который Android не включает в резервные копии, остаётся только отметка, что запрос сделан или когда попробовать снова. Ни разработчику, ни кому-либо ещё DuPanel ничего не отправляет и работает одинаково при любом ответе. APK с GitHub и сайта такой запрос не делает.
+
 ### Уведомление плеера (Android)
 Когда встроенный плеер воспроизводит аудио или видео, DuPanel показывает уведомление с элементами управления воспроизведением; те же элементы управления доступны на экране блокировки и с кнопок наушников. Для этого приложение использует фоновую службу воспроизведения (FOREGROUND_SERVICE_MEDIA_PLAYBACK) и, на Android 13 и новее, разрешение на уведомления (POST_NOTIFICATIONS) — его можно не давать, воспроизведение работает и без него. В уведомлении видны имя файла, название папки и обложка, если она есть в самом файле; эти сведения берутся из файла на устройстве, никуда не передаются и не сохраняются. Уведомление может быть видно на экране блокировки; скрыть его содержимое можно в настройках уведомлений Android.
 
@@ -43,6 +46,9 @@ DuPanel работает с файлами и папками на ваших д�
 
 #### Сетевые подключения
 DuPanel выходит в сеть только для связи с файловыми серверами, которые выбрали вы: сетевыми папками SMB, серверами FTP/FTPS и SFTP, которые вы сами указываете (например, с вашим роутером, NAS или хостингом), и сетевыми дисками, уже подключёнными в Windows. Данные передаются напрямую между вашим компьютером и этим сервером, без участия разработчика. Сетевые папки SMB открывает сама Windows. Без имени пользователя она входит под вашей текущей учётной записью Windows или с сохранёнными в Windows учётными данными, так же, как Проводник. Если вы ввели имя и пароль, DuPanel передаёт их Windows (команде «net use»). Windows держит это подключение до выхода из учётной записи и не восстанавливает его при следующем входе. Пока подключение открыто, этой сетевой папкой могут пользоваться и другие ваши программы, как после входа через Проводник. Если сервер FTP не поддерживает TLS, пароль и файлы передаются без шифрования; для защищённой передачи используйте FTPS или SFTP.
+
+#### Возрастная группа (версия из Microsoft Store)
+Законы некоторых штатов США требуют, чтобы приложение из магазина запрашивало у магазина возрастную группу пользователя устройства. Версия DuPanel из Microsoft Store делает это, только если в параметрах Windows в поле «Страна или регион» указаны США. Эту настройку DuPanel читает на компьютере и никуда не отправляет. Через несколько секунд после запуска DuPanel один раз запрашивает у Windows возрастную группу учётной записи Microsoft, под которой вы вошли. Сначала Windows спрашивает ваше разрешение на доступ к сведениям учётной записи. DuPanel читает только возрастную группу, а не имя, фотографию или другие сведения учётной записи. Если вы отказали, DuPanel больше не спрашивает. Если ответа нет (например, вы вошли не под учётной записью Microsoft), DuPanel попробует снова при следующем запуске, не чаще раза в сутки. Ответ DuPanel сразу отбрасывает. В файле настроек остаётся только отметка, что запрос сделан или когда попробовать снова. Ни разработчику, ни кому-либо ещё DuPanel ничего не отправляет и работает одинаково при любом ответе. Zip-версия, а также DuPanel для Linux, macOS и iOS такой запрос не делают.
 
 #### Что DuPanel хранит на компьютере
 Один файл настроек — DuPanel.json (если он повреждён, DuPanel оставляет рядом его копию DuPanel.json.bad). В нём:
@@ -291,6 +297,9 @@ The app uses the network **only** to connect to servers you enter yourself (SMB,
 ### Other apps (Android)
 To show "Favorite apps" and to open a file in an app you choose, DuPanel gets from Android the list of installed apps that can be launched or can open files. This list is not saved and never leaves the device; only the package names of apps you add to favorites or a toolbar, or choose for opening files, are saved. The install-packages permission (REQUEST_INSTALL_PACKAGES) is used only when you open an APK file yourself, to hand it to the Android system installer.
 
+### Age range (Google Play version)
+Some US state laws require an app from an app store to ask the store for the age range of the device's user. A few seconds after it starts, the Google Play version of DuPanel asks Google Play whether such a law applies to you. If it does not, nothing more is requested, and Google Play is asked again at a later start, at most once a day. If it does, DuPanel asks Google Play once for your age range. Google Play may first ask whether you agree to share it. If you refuse, DuPanel does not ask again. DuPanel discards the answer at once. A file that Android leaves out of backups keeps only a note that the request was made, or when to try again. DuPanel sends nothing to the developer or to anyone else and works the same whatever the answer. The APK from GitHub and the website never makes this request.
+
 ### Player notification (Android)
 While the built-in player plays audio or video, DuPanel shows a notification with playback controls; the same controls work on the lock screen and from headset buttons. For this the app uses a media playback foreground service (FOREGROUND_SERVICE_MEDIA_PLAYBACK) and, on Android 13 and later, the notification permission (POST_NOTIFICATIONS) — you may refuse it, playback works without it. The notification shows the file name, the folder name and the cover picture if the file itself contains one; this information is read from the file on your device and is neither sent anywhere nor stored. The notification may be visible on the lock screen; you can hide its content in Android's notification settings.
 
@@ -309,6 +318,9 @@ DuPanel works with files and folders on your drives, removable media and network
 
 #### Network connections
 DuPanel uses the network only to reach file servers you choose: SMB network folders, FTP/FTPS and SFTP servers you enter yourself (for example your router, NAS or web hosting), and network drives already connected in Windows. Data goes directly between your computer and that server; the developer is not involved. SMB network folders are opened by Windows itself. Without a user name, Windows uses your current Windows account or credentials saved in Windows, just as File Explorer does. If you enter a user name and password, DuPanel passes them to Windows (the "net use" command). Windows keeps this connection until you sign out of Windows and does not restore it at your next sign-in. While it is open, your other programs can use this network folder too, as after signing in through File Explorer. If an FTP server does not support TLS, the password and files are sent unencrypted; use FTPS or SFTP for protected transfers.
+
+#### Age range (Microsoft Store version)
+Some US state laws require an app from an app store to ask the store for the age range of the device's user. The Microsoft Store version of DuPanel does this only if "Country or region" in Windows settings is set to the United States. DuPanel reads this setting on your computer and sends it nowhere. A few seconds after it starts, DuPanel asks Windows once for the age range of the Microsoft account you are signed in with. Windows first asks your permission to access account information. DuPanel reads only the age range, not your name, picture or other account information. If you refuse, DuPanel does not ask again. If there is no answer (for example, you are not signed in with a Microsoft account), DuPanel tries again at a later start, at most once a day. DuPanel discards the answer at once. Its settings file keeps only a note that the request was made, or when to try again. DuPanel sends nothing to the developer or to anyone else and works the same whatever the answer. The zip version and DuPanel for Linux, macOS and iOS never make this request.
 
 #### What DuPanel keeps on your computer
 One settings file, DuPanel.json (if it is damaged, DuPanel keeps a copy next to it, DuPanel.json.bad). It holds:
