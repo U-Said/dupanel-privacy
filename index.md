@@ -4,7 +4,7 @@ title: DuPanel — Privacy Policy
 
 # DuPanel — Политика конфиденциальности / Privacy Policy
 
-Дата вступления в силу / Effective date: 15 декабря 2026 / 15 December 2026
+Дата вступления в силу / Effective date: 21 декабря 2026 / 21 December 2026
 Разработчик / Developer: U-Said · Контакт / Contact: support@dupanel.dev
 
 ---
@@ -28,6 +28,9 @@ title: DuPanel — Privacy Policy
 ### Возрастная группа (версия из Google Play)
 Законы некоторых штатов США требуют, чтобы приложение из магазина запрашивало у магазина возрастную группу пользователя устройства. Через несколько секунд после запуска версия DuPanel из Google Play спрашивает у Google Play, действует ли такой закон для вас. Если нет, больше ничего не запрашивается, а Google Play будет спрошен снова при следующем запуске, не чаще раза в сутки. Если действует, DuPanel один раз запрашивает у Google Play вашу возрастную группу. Google Play может сначала спросить, согласны ли вы её передать. Если вы отказали, DuPanel больше не спрашивает. Ответ DuPanel сразу отбрасывает. В файле, который Android не включает в резервные копии, остаётся только отметка, что запрос сделан или когда попробовать снова. Ни разработчику, ни кому-либо ещё DuPanel ничего не отправляет и работает одинаково при любом ответе. APK с GitHub и сайта такой запрос не делает.
 
+### Эскизы видео (Android)
+В режимах «Крупные» и «Очень крупные» DuPanel показывает кадр из видеофайла. Кадр делает сама система; DuPanel хранит его только в памяти и не записывает на диск. Для файлов на сетевых серверах и внутри архивов кадров нет.
+
 ### Уведомление плеера (Android)
 Когда встроенный плеер воспроизводит аудио или видео, DuPanel показывает уведомление с элементами управления воспроизведением; те же элементы управления доступны на экране блокировки и с кнопок наушников. Для этого приложение использует фоновую службу воспроизведения (FOREGROUND_SERVICE_MEDIA_PLAYBACK) и, на Android 13 и новее, разрешение на уведомления (POST_NOTIFICATIONS) — его можно не давать, воспроизведение работает и без него. В уведомлении видны имя файла, название папки и обложка, если она есть в самом файле; эти сведения берутся из файла на устройстве, никуда не передаются и не сохраняются. Уведомление может быть видно на экране блокировки; скрыть его содержимое можно в настройках уведомлений Android.
 
@@ -36,7 +39,7 @@ title: DuPanel — Privacy Policy
 
 ### Windows
 
-Этот раздел относится к DuPanel для Windows — к версии из Microsoft Store и к zip-версии, если не сказано иное.
+Этот раздел относится к DuPanel для Windows — к версии из Microsoft Store, к установленной версии (DuPanel-Setup.exe) и к zip-версии, если не сказано иное.
 
 #### Какие данные мы собираем
 Никаких. Разработчик не собирает, не получает и не продаёт персональные данные через DuPanel для Windows. В нём нет рекламы, аналитики, отчётов о сбоях, учётной записи DuPanel и сторонних SDK для сбора данных. О проверке новых версий — раздел «Обновления»: она ничего не сообщает о вас и ваших файлах. Ваши данные — файлы, имена пользователей и пароли — DuPanel передаёт только туда, куда вы сами укажете: на серверы, к которым вы подключаетесь, и в программы, которыми вы открываете файлы (см. «Сетевые подключения»). Ни разработчику, ни кому-либо ещё он ничего не отправляет. Microsoft Store и Windows могут по своим правилам передавать разработчику через Partner Center обобщённую статистику установок и отчёты о сбоях (в зависимости от ваших настроек диагностических данных Windows); DuPanel сам для этого ничего не отправляет.
@@ -67,9 +70,13 @@ DuPanel выходит в сеть для связи с файловыми се�
 #### Где хранятся настройки
 - Версия из Microsoft Store: %LOCALAPPDATA%\DuPanel. Windows обычно держит эту папку в личных данных пакета DuPanel (в %LOCALAPPDATA%\Packages\NoteForce.DuPanel_603epfywbe6m0) и удаляет её вместе с программой.
 - Zip-версия: DuPanel.json рядом с DuPanel.exe. Если в эту папку нельзя записывать, файл лежит в %APPDATA%\DuPanel; при установке через winget, Scoop или Chocolatey — тоже в %APPDATA%\DuPanel. Если вы носите zip-версию на флешке, файл настроек с адресами серверов и именами пользователей переносится вместе с ней. Чтобы удалить данные zip-версии, удалите вместе с программой файл DuPanel.json или папку %APPDATA%\DuPanel.
+- Установленная версия (DuPanel-Setup.exe): как у zip-версии, DuPanel.json лежит рядом с DuPanel.exe, в %LOCALAPPDATA%\Programs\DuPanel. Установщик не требует прав администратора, создаёт ярлык в меню «Пуск» (на рабочем столе — только если вы поставили галочку) и запись в «Параметры → Приложения» (раздел HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\{A65D9759-3740-4D55-82B4-001AE89191D6}\_is1). В записи — название, версия, издатель, папка и имя вашей учётной записи Windows, которое туда пишет сам установщик Inno Setup; запись остаётся на компьютере и никуда не отправляется.
 
 #### Временные копии
 Чтобы показать, изменить, открыть, отправить или сравнить файл с сервера или из архива, а также показать документ, защищённый паролем, DuPanel делает временную копию во временной папке Windows (%TEMP%\DuPanel). Расшифрованная копия документа с паролем удаляется, когда вы закрываете его или открываете другой файл. Остальные копии хранятся до закрытия DuPanel и тогда удаляются; копия, которая ещё открыта в другой программе, остаётся и удаляется при одном из следующих запусков, если ей больше суток. Копии, оставшиеся после сбоя или после выключения компьютера либо выхода из учётной записи с открытым DuPanel, удаляются при одном из следующих запусков, если им больше суток. Несколько рабочих файлов создаются прямо в %TEMP%: файлы, которые добавляются в ZIP-архив или читаются из него, звук, созданный из воспроизводимого файла MIDI, и — примерно на 5 секунд — небольшой файл с путём к аудио- или видеофайлу, который играет встроенный плеер, или к картинке, которую умеет показать только встроенный плеер (например, HEIC или AVIF). DuPanel удаляет их, когда они больше не нужны; если DuPanel завершится раньше, они остаются, пока вы не удалите их «Контролем памяти» или «Очисткой диска» Windows.
+
+#### Эскизы видео
+В режимах «Крупные» и «Очень крупные» DuPanel показывает кадр из видеофайла. Кадр делает сама система; DuPanel хранит его только в памяти и не записывает на диск. Для файлов на сетевых серверах и внутри архивов кадров нет. Windows может сама сохранить такой эскиз в своём кэше эскизов (%LOCALAPPDATA%\Microsoft\Windows\Explorer), как при открытии папки в Проводнике; этот кэш принадлежит Windows, а не DuPanel.
 
 #### Буфер обмена
 В Windows команды «Выход» и «Перезапуск» не очищают буфер обмена: скопированные файлы и пути остаются доступными для вставки в другие программы.
@@ -79,6 +86,8 @@ DuPanel выходит в сеть для связи с файловыми се�
 
 #### Удаление
 При удалении версии из Microsoft Store Windows удаляет программу и, как правило, её настройки (см. «Где хранятся настройки»). Ваши файлы на дисках и серверах при этом не затрагиваются.
+
+Установленную версию (DuPanel-Setup.exe) удаляют в «Параметры → Приложения → DuPanel». Удаляются файлы программы, ярлыки и запись в «Приложениях». Файл настроек DuPanel.json и файлы, которые вы сами положили в папку программы, остаются: чтобы удалить и их, удалите папку %LOCALAPPDATA%\Programs\DuPanel. Ваши файлы на дисках и серверах не затрагиваются.
 
 ### Linux
 
@@ -141,6 +150,9 @@ DuPanel удаляет эти рабочие файлы, когда они бо�
 Папка /tmp/DuPanel общая для всех пользователей компьютера. Каждая копия лежит во вложенной папке, которую может открыть только ваша учётная запись, но другой пользователь того же компьютера может вмешаться в общую папку и тогда, возможно, прочитать ваши копии, в том числе расшифрованные документы. Если компьютером пользуются и другие люди, не открывайте в DuPanel для Linux документы с паролем, файлы с серверов и файлы из архивов.
 
 В версии Snap у программы своя папка /tmp. В системе эти файлы лежат в /tmp/snap-private-tmp/snap.dupanel/tmp. Вне DuPanel открыть эту папку может только администратор, а пользуются ею все пользователи компьютера, которые запускают DuPanel из snap. Система очищает её при каждой перезагрузке; если удалить snap раньше, папка всё равно останется до перезагрузки.
+
+#### Эскизы видео
+DuPanel не создаёт эскизов видео сам: он показывает только те, которые уже сделал другой файловый менеджер (папка ~/.cache/thumbnails или $XDG\_CACHE\_HOME/thumbnails), и ничего в неё не пишет.
 
 #### Буфер обмена
 На Linux при копировании файлов в буфер обмена попадают их пути — текстом.
@@ -208,6 +220,9 @@ DuPanel выходит в сеть для связи с файловыми се�
 
 DuPanel удаляет эти рабочие файлы, когда они больше не нужны, но при следующих запусках их не убирает. macOS сама очищает эту папку.
 
+#### Эскизы видео
+В режимах «Крупные» и «Очень крупные» DuPanel показывает кадр из видеофайла. Кадр делает сама система; DuPanel хранит его только в памяти и не записывает на диск. Для файлов на сетевых серверах и внутри архивов кадров нет. Как и Finder, macOS может использовать для этого свой кэш Quick Look.
+
 #### Буфер обмена
 Когда вы копируете файлы с вашего Mac, они попадают в буфер обмена так, что их можно вставить в Finder. Некоторые файлы попадают в буфер как пути — текстом:
 - файлы на серверах FTP и SFTP и внутри архивов;
@@ -259,6 +274,9 @@ DuPanel выходит в сеть для связи с серверами FTP/F
 
 Несколько рабочих файлов (для ZIP-архивов, звука MIDI и встроенного плеера) создаются прямо в той же личной папке, и при следующих запусках DuPanel их не убирает. iOS может сама очищать эту папку и удаляет всё её содержимое при удалении DuPanel.
 
+#### Эскизы видео
+В режимах «Крупные» и «Очень крупные» DuPanel показывает кадр из видеофайла. Кадр делает сама система; DuPanel хранит его только в памяти и не записывает на диск. Для файлов на сетевых серверах и внутри архивов кадров нет.
+
 #### Буфер обмена, «Поделиться» и открытие файлов
 На iPhone и iPad при копировании файлов в буфер обмена попадают их пути — текстом. Для файлов на серверах FTP и SFTP этот текст содержит адрес сервера и имя пользователя, но никогда не пароль. «Выход» и «Перезапуск» буфер обмена не очищают. Если вы пользуетесь «Универсальным буфером обмена» (он работает при включённом Handoff), iOS может передать скопированное на другие ваши устройства Apple. «Поделиться» и «Открыть с помощью…» — это системные меню iOS: файл уходит только в то приложение или сервис, которые вы там выбрали.
 
@@ -271,12 +289,12 @@ DuPanel выходит в сеть для связи с серверами FTP/F
 ### Обновления
 **Версии из магазинов.** Версию из Google Play обновляет Google Play (через сервисы Google Play на устройстве), версию из Microsoft Store — Microsoft Store, по их правилам. Сама программа в этих версиях за новой версией никуда не обращается.
 
-**Остальные версии** (zip для Windows, tar.gz для Linux, zip для macOS, APK для Android, версия для iOS, скачанная с GitHub, и установленные менеджерами пакетов) примерно раз в 12 часов, пока DuPanel запущен, и когда вы нажимаете «Проверить обновления», загружают небольшой файл dupanel.dev/version.json с номерами последних версий. В запросе нет сведений о вас, ваших файлах, папках и настройках, нет идентификаторов и номера вашей версии. Сайт получает только ваш IP-адрес и то, что запрос пришёл от DuPanel. Сайт обслуживает Cloudflare; эти запросы мы не храним. Если проверка не удалась, DuPanel повторяет её не чаще раза в час. Если в системе задан прокси, запрос идёт через него.
+**Остальные версии** (zip и установленная версия для Windows, tar.gz для Linux, zip для macOS, APK для Android, версия для iOS, скачанная с GitHub, и установленные менеджерами пакетов) примерно раз в 12 часов, пока DuPanel запущен, и когда вы нажимаете «Проверить обновления», загружают небольшой файл dupanel.dev/version.json с номерами последних версий. В запросе нет сведений о вас, ваших файлах, папках и настройках, нет идентификаторов и номера вашей версии. Сайт получает только ваш IP-адрес и то, что запрос пришёл от DuPanel. Сайт обслуживает Cloudflare; эти запросы мы не храним. Если проверка не удалась, DuPanel повторяет её не чаще раза в час. Если в системе задан прокси, запрос идёт через него.
 
 **Установка.** Новую версию DuPanel скачивает с github.com, а сам файл приходит с серверов GitHub (githubusercontent.com). GitHub получает ваш IP-адрес по своей политике конфиденциальности. DuPanel проверяет размер файла и его контрольную сумму SHA-256 до установки.
-- Версии zip, tar.gz и macOS zip в папке, куда DuPanel может писать, заменяют свои файлы сами и перезапускаются. Если новая версия не запустилась, возвращается прежняя. Если папка программы требует прав администратора, DuPanel ничего в ней не меняет: он сохраняет проверенный файл в вашу папку «Загрузки» (или, если туда писать нельзя, в свою папку кэша) и показывает его, а установить файл предстоит вам.
+- Версии zip, установленная версия для Windows, tar.gz и macOS zip в папке, куда DuPanel может писать, заменяют свои файлы сами и перезапускаются. Если новая версия не запустилась, возвращается прежняя. Если папка программы требует прав администратора, DuPanel ничего в ней не меняет: он сохраняет проверенный файл в вашу папку «Загрузки» (или, если туда писать нельзя, в свою папку кэша) и показывает его, а установить файл предстоит вам. Установленная версия после обновления меняет номер версии в своей записи в «Приложениях».
 - На Android скачанный APK устанавливает системный установщик Android, который спрашивает вас.
-- **Автоматическое обновление.** В версиях zip, tar.gz, macOS zip и APK оно включено по умолчанию; выключить можно в настройках, пункт «Обновлять автоматически». Включённое автообновление скачивает новую версию в фоне и ставит её при следующем запуске DuPanel. На Android оно не скачивает по сети с тарификацией трафика (для этого DuPanel спрашивает Android о типе сети; ничего не отправляется) и показывает окно системного установщика. Выключенное — только сообщает о новой версии, скачивание по вашему нажатию.
+- **Автоматическое обновление.** В версиях zip, установленной, tar.gz, macOS zip и APK оно включено по умолчанию; выключить можно в настройках, пункт «Обновлять автоматически». Включённое автообновление скачивает новую версию в фоне и ставит её при следующем запуске DuPanel. На Android оно не скачивает по сети с тарификацией трафика (для этого DuPanel спрашивает Android о типе сети; ничего не отправляется) и показывает окно системного установщика. Выключенное — только сообщает о новой версии, скачивание по вашему нажатию.
 - Если DuPanel установлен менеджером пакетов (winget, Scoop, Chocolatey, Homebrew, AUR), он себя не заменяет, а показывает команду обновления. По вашему нажатию он может открыть терминал с этой командой после своего закрытия. Для snap DuPanel спрашивает службу snapd на этом же компьютере, ждёт ли его обновление; запрос не покидает компьютер. Обновляет сам snap.
 - Версия для iOS с GitHub по нажатию «Обновить» открывает источник AltStore dupanel.dev/altstore.json (AltStore — стороннее приложение, работает по своим правилам) или файл на GitHub.
 - Кнопка «Что нового» открывает страницу выпуска на GitHub в браузере.
@@ -317,6 +335,9 @@ To show "Favorite apps" and to open a file in an app you choose, DuPanel gets fr
 ### Age range (Google Play version)
 Some US state laws require an app from an app store to ask the store for the age range of the device's user. A few seconds after it starts, the Google Play version of DuPanel asks Google Play whether such a law applies to you. If it does not, nothing more is requested, and Google Play is asked again at a later start, at most once a day. If it does, DuPanel asks Google Play once for your age range. Google Play may first ask whether you agree to share it. If you refuse, DuPanel does not ask again. DuPanel discards the answer at once. A file that Android leaves out of backups keeps only a note that the request was made, or when to try again. DuPanel sends nothing to the developer or to anyone else and works the same whatever the answer. The APK from GitHub and the website never makes this request.
 
+### Video thumbnails (Android)
+In the “Large” and “Very large” views DuPanel shows a frame from a video file. The system makes the frame; DuPanel keeps it in memory only and does not write it to disk. There are no frames for files on network servers or inside archives.
+
 ### Player notification (Android)
 While the built-in player plays audio or video, DuPanel shows a notification with playback controls; the same controls work on the lock screen and from headset buttons. For this the app uses a media playback foreground service (FOREGROUND_SERVICE_MEDIA_PLAYBACK) and, on Android 13 and later, the notification permission (POST_NOTIFICATIONS) — you may refuse it, playback works without it. The notification shows the file name, the folder name and the cover picture if the file itself contains one; this information is read from the file on your device and is neither sent anywhere nor stored. The notification may be visible on the lock screen; you can hide its content in Android's notification settings.
 
@@ -325,7 +346,7 @@ Settings are stored in the app's private folder on the device: appearance, colum
 
 ### Windows
 
-This section is about DuPanel for Windows: the Microsoft Store version and the zip version, unless stated otherwise.
+This section is about DuPanel for Windows: the Microsoft Store version, the installed version (DuPanel-Setup.exe) and the zip version, unless stated otherwise.
 
 #### Data we collect
 None. The developer does not collect, receive or sell any personal data through DuPanel for Windows. It contains no ads, no analytics, no crash reporting, no DuPanel account and no third-party data-collection SDKs. For checking for new versions, see "Updates": it tells us nothing about you or your files. DuPanel sends your data (files, user names and passwords) only where you direct it: to the servers you connect to and to the programs you open files with (see "Network connections"). It never sends anything to the developer or to anyone else. Microsoft Store and Windows may, under Microsoft's own terms, give the developer aggregated install statistics and crash reports through Partner Center (depending on your Windows diagnostic data settings); DuPanel itself sends nothing for this.
@@ -356,9 +377,13 @@ Passwords and SSH key passphrases are not stored: they are kept in memory only w
 #### Where the settings are
 - Microsoft Store version: %LOCALAPPDATA%\DuPanel. Windows normally keeps this folder in DuPanel's private package data (under %LOCALAPPDATA%\Packages\NoteForce.DuPanel_603epfywbe6m0) and deletes it when you uninstall DuPanel.
 - Zip version: DuPanel.json next to DuPanel.exe. If that folder cannot be written to, the file is in %APPDATA%\DuPanel; when DuPanel is installed with winget, Scoop or Chocolatey, it is also in %APPDATA%\DuPanel. If you carry the zip version on a USB stick, the settings file with your server addresses and user names travels with it. To remove the zip version's data, delete DuPanel.json or the %APPDATA%\DuPanel folder together with the program.
+- Installed version (DuPanel-Setup.exe): as in the zip version, DuPanel.json is next to DuPanel.exe, in %LOCALAPPDATA%\Programs\DuPanel. Setup needs no administrator rights. It creates a Start menu shortcut (a desktop shortcut only if you tick the box) and an entry in Settings → Apps (the key HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\{A65D9759-3740-4D55-82B4-001AE89191D6}\_is1). The entry holds the name, version, publisher, folder and your Windows user name, which the Inno Setup installer writes there itself; it stays on your computer and is sent nowhere.
 
 #### Temporary copies
 To view, edit, open, share or compare a file from a server or from an archive, or to show a password-protected document, DuPanel makes a temporary copy in the Windows temporary folder (%TEMP%\DuPanel). The decrypted copy of a password-protected document is deleted when you close it or open another file. The other copies stay until you close DuPanel and are deleted then; a copy that is still open in another program stays and is deleted on a later start, once it is a day old. Copies left after a crash, or after Windows was shut down or you signed out with DuPanel open, are deleted on a later start, once they are a day old. A few working files are made directly in %TEMP% instead: files being added to or read from a ZIP archive, the sound made from a MIDI file you play, and, for about 5 seconds, a small file with the path of the audio or video file the built-in player plays, or of a picture that only the built-in player can show (for example HEIC or AVIF). DuPanel deletes them when it is done with them; if DuPanel ends before that, they stay until you remove them with Windows Storage Sense or Disk Cleanup.
+
+#### Video thumbnails
+In the “Large” and “Very large” views DuPanel shows a frame from a video file. The system makes the frame; DuPanel keeps it in memory only and does not write it to disk. There are no frames for files on network servers or inside archives. Windows may save such a thumbnail in its own thumbnail cache (%LOCALAPPDATA%\Microsoft\Windows\Explorer), as when you open a folder in File Explorer; that cache belongs to Windows, not to DuPanel.
 
 #### Clipboard
 On Windows, "Exit" and "Restart" do not clear the clipboard: files and paths you copied stay available for pasting in other programs.
@@ -368,6 +393,8 @@ The About window of DuPanel for Windows contains links to the website dupanel.de
 
 #### Uninstalling
 When you uninstall the Microsoft Store version, Windows removes the program and, as a rule, its settings (see "Where the settings are"). Your own files on disks and servers are not affected.
+
+Remove the installed version (DuPanel-Setup.exe) in Settings → Apps → DuPanel. This removes the program files, its shortcuts and its Apps entry. The settings file DuPanel.json and any files you put in the program folder stay; to remove them too, delete the folder %LOCALAPPDATA%\Programs\DuPanel. Your own files on disks and servers are not affected.
 
 ### Linux
 
@@ -430,6 +457,9 @@ DuPanel deletes these working files when it is done with them, but it does not r
 The /tmp/DuPanel folder is shared by all users of the computer. Each copy is in a subfolder that only your user account can open, but another user of the same computer can tamper with the shared folder and may then be able to read your copies, including decrypted documents. If other people use your computer, avoid opening password-protected documents, files from servers and files from archives in DuPanel for Linux.
 
 In the Snap version, /tmp is private to the snap. On your system these files are in /tmp/snap-private-tmp/snap.dupanel/tmp. Outside DuPanel, only an administrator can open that folder, and all users of the computer who run the DuPanel snap share it. Your system empties it at every restart; removing the snap does not delete it before then.
+
+#### Video thumbnails
+DuPanel does not make video thumbnails itself: it shows only those another file manager has already made (the folder ~/.cache/thumbnails or $XDG\_CACHE\_HOME/thumbnails), and writes nothing there.
 
 #### Clipboard
 On Linux, copying files puts their paths into the clipboard as text.
@@ -497,6 +527,9 @@ A few working files are made directly in the temporary folder instead:
 
 DuPanel deletes these working files when it is done with them, but it does not remove them on a later start. macOS cleans this folder by itself.
 
+#### Video thumbnails
+In the “Large” and “Very large” views DuPanel shows a frame from a video file. The system makes the frame; DuPanel keeps it in memory only and does not write it to disk. There are no frames for files on network servers or inside archives. As with Finder, macOS may use its own Quick Look cache for this.
+
 #### Clipboard
 Files on your Mac that you copy are put into the clipboard so that you can paste them in Finder. Some files are put as text paths instead:
 - files on FTP and SFTP servers and inside archives;
@@ -548,6 +581,9 @@ To view, edit, open, share, export or compare a file from a server or from an ar
 
 A few working files (for ZIP archives, MIDI sound and the built-in player) are made directly in the same private folder and are not removed on a later start. iOS may clean this folder by itself, and it deletes everything in it when you delete DuPanel.
 
+#### Video thumbnails
+In the “Large” and “Very large” views DuPanel shows a frame from a video file. The system makes the frame; DuPanel keeps it in memory only and does not write it to disk. There are no frames for files on network servers or inside archives.
+
 #### Clipboard, sharing and opening files
 On iPhone and iPad, copying files puts their paths into the clipboard as text. For files on FTP and SFTP servers this text includes the server address and your user name, never the password. "Exit" and "Restart" do not clear the clipboard. If you use Universal Clipboard (it works when Handoff is on), iOS may pass what you copy to your other Apple devices. "Share" and "Open with…" use the iOS system menus: the file goes only to the app or service you choose there.
 
@@ -560,12 +596,12 @@ When you delete DuPanel, iOS removes its whole folder: the settings, the tempora
 ### Updates
 **Store versions.** The Google Play version is updated by Google Play (through Google Play services on your device), the Microsoft Store version by the Microsoft Store, under their own terms. In these versions the app itself contacts nobody to look for a new version.
 
-**All other versions** (the Windows zip, the Linux tar.gz, the macOS zip, the Android APK, the iOS version downloaded from GitHub, and versions installed with package managers) download a small file, dupanel.dev/version.json, with the latest version numbers about every 12 hours while DuPanel runs, and when you press "Check for updates". The request contains nothing about you, your files, folders or settings, no identifiers and not your version number. The website receives only your IP address and the fact that the request comes from DuPanel. The website is served by Cloudflare; we do not store these requests. If a check fails, DuPanel tries again at most once an hour. If a proxy is set in your system, the request goes through it.
+**All other versions** (the Windows zip and installed versions, the Linux tar.gz, the macOS zip, the Android APK, the iOS version downloaded from GitHub, and versions installed with package managers) download a small file, dupanel.dev/version.json, with the latest version numbers about every 12 hours while DuPanel runs, and when you press "Check for updates". The request contains nothing about you, your files, folders or settings, no identifiers and not your version number. The website receives only your IP address and the fact that the request comes from DuPanel. The website is served by Cloudflare; we do not store these requests. If a check fails, DuPanel tries again at most once an hour. If a proxy is set in your system, the request goes through it.
 
 **Installing.** DuPanel downloads the new version from github.com; the file itself comes from GitHub's servers (githubusercontent.com). GitHub receives your IP address under its own privacy statement. DuPanel checks the file's size and SHA-256 checksum before installing it.
-- The zip, tar.gz and macOS zip versions in a folder DuPanel can write to replace their own files and restart. If the new version does not start, the previous one is put back. If the program folder needs administrator rights, DuPanel changes nothing there: it saves the verified file to your Downloads folder (or, if it cannot write there, to its own cache folder) and shows it to you to install.
+- The zip versions, the installed Windows version, the tar.gz version and the macOS zip version in a folder DuPanel can write to replace their own files and restart. If the new version does not start, the previous one is put back. If the program folder needs administrator rights, DuPanel changes nothing there: it saves the verified file to your Downloads folder (or, if it cannot write there, to its own cache folder) and shows it to you to install. After an update the installed version also changes the version number in its Settings → Apps entry.
 - On Android the downloaded APK is installed by the Android installer, which asks you.
-- **Automatic updates.** In the zip, tar.gz, macOS zip and APK versions they are on by default; you can turn them off in Settings ("Update automatically"). When on, DuPanel downloads a new version in the background and installs it the next time DuPanel starts. On Android it does not download over a metered connection (to know this, DuPanel asks Android about the network type; nothing is sent) and shows the Android installer. When off, DuPanel only tells you about a new version and downloads it when you tap.
+- **Automatic updates.** In the zip, installed, tar.gz, macOS zip and APK versions they are on by default; you can turn them off in Settings ("Update automatically"). When on, DuPanel downloads a new version in the background and installs it the next time DuPanel starts. On Android it does not download over a metered connection (to know this, DuPanel asks Android about the network type; nothing is sent) and shows the Android installer. When off, DuPanel only tells you about a new version and downloads it when you tap.
 - If DuPanel was installed with a package manager (winget, Scoop, Chocolatey, Homebrew, AUR), it does not replace itself; it shows the update command and, if you tap, can open a terminal with it after DuPanel closes. For snap, DuPanel asks the snapd service on the same computer whether an update of DuPanel is waiting; this query does not leave the computer. Snap installs the update itself.
 - The iOS version from GitHub opens, when you tap "Update", the AltStore source dupanel.dev/altstore.json (AltStore is a third-party app working under its own terms) or the file on GitHub.
 - "What's new" opens the release page on GitHub in your browser.
